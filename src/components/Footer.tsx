@@ -96,7 +96,7 @@ export function Footer() {
               © {new Date().getFullYear()} Outstanding Solutions. Todos os
               direitos reservados.
             </p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               <Link
                 to="/politica-privacidade/"
                 className="text-secondary-foreground/60 hover:text-primary text-sm transition-colors"
@@ -109,6 +109,15 @@ export function Footer() {
               >
                 Termos e Condições
               </Link>
+              {/* Required by DL 156/2005 (as amended by DL 74/2017) */}
+              <a
+                href="https://www.livroreclamacoes.pt/Inicio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-secondary-foreground/60 hover:text-primary text-sm transition-colors"
+              >
+                Livro de Reclamações
+              </a>
             </div>
           </div>
         </div>

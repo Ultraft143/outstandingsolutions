@@ -46,7 +46,7 @@ export function AboutSection() {
                   alt="Equipa Outstanding Solutions a trabalhar em conjunto"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   width={1200}
-                  height={900}
+                  height={844}
                   loading="lazy"
                   decoding="async"
                 />

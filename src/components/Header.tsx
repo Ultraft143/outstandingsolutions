@@ -49,13 +49,13 @@ export function Header() {
           {/* Both logos are always in the DOM (and downloaded on page load) and
               cross-fade on scroll. Swapping a single <img> src made the browser
               show the alt text while the second logo was still downloading. */}
-          <span className="relative block -my-4">
+          <span className="relative block -my-6 xl:-my-8">
             <img
               src={logoWhite}
               alt="Outstanding Solutions - Consultoria Financeira"
               width={1920}
               height={1280}
-              className={`h-20 md:h-24 lg:h-28 w-auto transition-opacity duration-300 ${
+              className={`h-24 md:h-28 lg:h-32 xl:h-36 w-auto transition-opacity duration-300 ${
                 isScrolled ? "opacity-0" : "opacity-100"
               }`}
             />
@@ -65,7 +65,7 @@ export function Header() {
               aria-hidden="true"
               width={1920}
               height={1280}
-              className={`absolute inset-0 h-20 md:h-24 lg:h-28 w-auto transition-opacity duration-300 ${
+              className={`absolute inset-0 h-24 md:h-28 lg:h-32 xl:h-36 w-auto transition-opacity duration-300 ${
                 isScrolled ? "opacity-100" : "opacity-0"
               }`}
             />
@@ -73,12 +73,12 @@ export function Header() {
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => scrollToSection(link.href)}
-              className={`relative text-sm font-medium transition-colors duration-300 hover:text-primary group ${
+              className={`relative text-base font-medium transition-colors duration-300 hover:text-primary group ${
                 isScrolled ? "text-foreground/80" : "text-white"
               }`}
             >
