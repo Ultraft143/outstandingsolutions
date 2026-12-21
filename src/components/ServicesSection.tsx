@@ -1,8 +1,8 @@
-import { TrendingUp, Calculator, Users, ChevronRight } from "lucide-react";
+import { TrendingUp, Calculator, Users, Check } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import servicos1 from "@/assets/servicos-1.webp";
-import servicos2 from "@/assets/servicos-2.webp";
-import servicos3 from "@/assets/servicos-3.webp";
+
+/** Light teal that stays readable on the dark blue background. */
+const LIGHT_TEAL = "text-[hsl(168_55%_65%)]";
 
 const services = [
   {
@@ -12,8 +12,6 @@ const services = [
     subtitle: "Crescimento, Estabilidade, Futuro Sólido.",
     description:
       "Somos o seu verdadeiro gabinete de consultoria financeira. Focamo-nos em planeamento estratégico para otimizar o desempenho do seu negócio e garantir a sua estabilidade.",
-    image: servicos1,
-    imageSize: { width: 1200, height: 957 },
     features: [
       {
         title: "Apoio à Gestão",
@@ -36,8 +34,6 @@ const services = [
     subtitle: "Segurança, Transparência, Soluções Fora da Caixa.",
     description:
       "Vamos além do cumprimento de obrigações fiscais. Prestamos serviços de Contabilidade e Fiscalidade em todos os regimes e dimensões, atuando com transparência e rigor.",
-    image: servicos2,
-    imageSize: { width: 1200, height: 965 },
     features: [
       {
         title: "Otimização Fiscal",
@@ -56,8 +52,6 @@ const services = [
     subtitle: "Multidisciplinaridade, Compromisso, Otimização de Custos.",
     description:
       "O capital humano é o seu ativo mais valioso. Oferecemos uma solução multidisciplinar que integra as necessidades de Recursos Humanos com a estratégia financeira.",
-    image: servicos3,
-    imageSize: { width: 1200, height: 960 },
     features: [
       {
         title: "Processamento de Remunerações",
@@ -106,155 +100,121 @@ const steps = [
 
 export function ServicesSection() {
   return (
-    <section id="solucoes" className="py-24 bg-background relative overflow-hidden">
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+    <section id="solucoes">
+      {/* Services — glass cards on the dark brand blue */}
+      <div className="py-24 bg-secondary text-secondary-foreground relative overflow-hidden">
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
 
-      <div className="container mx-auto px-4 relative">
-        {/* Header */}
-        <AnimatedSection className="max-w-4xl mx-auto text-center mb-20">
-          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-4">
-            Soluções e Serviços
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            As Nossas Soluções Outstanding{" "}
-            <span className="text-gradient-teal">& Serviços Estratégicos</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Na Outstanding Solutions, cada cliente é único. Adaptamos os nossos
-            serviços para satisfazer as suas necessidades específicas e libertar
-            os seus recursos chave.
-          </p>
-        </AnimatedSection>
-
-        {/* Services - alternating split layout with images */}
-        <div className="max-w-6xl mx-auto space-y-16 mb-28">
-          {services.map((service, index) => {
-            const reverse = index % 2 === 1;
-            return (
-              <AnimatedSection
-                key={service.title}
-                animation={reverse ? "fade-left" : "fade-right"}
-              >
-                <div
-                  className={`grid lg:grid-cols-2 gap-10 items-center ${
-                    reverse ? "lg:[&>div:first-child]:order-2" : ""
-                  }`}
-                >
-                  {/* Image */}
-                  <div className="relative group">
-                    <div className="relative rounded-3xl overflow-hidden shadow-elevated aspect-[5/4]">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        width={service.imageSize.width}
-                        height={service.imageSize.height}
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-secondary/40 via-transparent to-transparent" />
-
-                      {/* Number badge */}
-                      <div className="absolute top-6 left-6 bg-card/95 backdrop-blur-sm rounded-2xl px-4 py-2 shadow-card">
-                        <span className="font-display text-2xl font-bold text-gradient-teal">
-                          {service.number}
-                        </span>
-                      </div>
-
-                      {/* Icon badge */}
-                      <div className="absolute bottom-6 right-6 w-16 h-16 rounded-2xl bg-gradient-teal flex items-center justify-center shadow-elevated group-hover:rotate-12 transition-transform duration-500">
-                        <service.icon className="w-8 h-8 text-primary-foreground" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div>
-                    <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-primary font-semibold mb-4">
-                      {service.subtitle}
-                    </p>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
-                      {service.description}
-                    </p>
-
-                    <div className="space-y-4">
-                      {service.features.map((feature) => (
-                        <div
-                          key={feature.title}
-                          className="group/feat flex gap-3 p-4 rounded-xl hover:bg-cream transition-colors"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover/feat:bg-primary group-hover/feat:scale-110 transition-all">
-                            <ChevronRight className="w-4 h-4 text-primary group-hover/feat:text-primary-foreground transition-colors" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold text-foreground mb-1">
-                              {feature.title}
-                            </h4>
-                            <p className="text-sm text-muted-foreground">
-                              {feature.text}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </AnimatedSection>
-            );
-          })}
-        </div>
-
-        {/* Process Steps */}
-        <div className="max-w-5xl mx-auto">
-          <AnimatedSection className="text-center mb-14">
-            <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-              O nosso processo
+        <div className="container mx-auto px-4 relative">
+          {/* Header */}
+          <AnimatedSection className="max-w-4xl mx-auto text-center mb-16">
+            <span className={`inline-block font-semibold text-sm uppercase tracking-wider mb-4 ${LIGHT_TEAL}`}>
+              Soluções e Serviços
             </span>
-            <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Como Iniciamos a Nossa Parceria Outstanding?
-            </h3>
-            <p className="text-lg text-muted-foreground">
-              Um processo de sucesso: Transparência e Segurança em 5 Etapas
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+              As Nossas Soluções Outstanding{" "}
+              <span className="text-gradient-teal">& Serviços Estratégicos</span>
+            </h2>
+            <p className="text-lg text-secondary-foreground/70 max-w-3xl mx-auto">
+              Na Outstanding Solutions, cada cliente é único. Adaptamos os nossos
+              serviços para satisfazer as suas necessidades específicas e libertar
+              os seus recursos chave.
             </p>
           </AnimatedSection>
 
-          <div className="relative">
-            {/* Connection line — from first ball center to last ball center */}
-            <div className="pointer-events-none absolute left-12 top-12 bottom-12 w-0.5 bg-gradient-to-b from-primary via-primary/40 to-primary hidden md:block" />
-
-            <div className="space-y-4">
-              {steps.map((step, index) => (
-                <AnimatedSection
-                  key={step.number}
-                  animation="fade-left"
-                  delay={index * 100}
-                >
-                  <div className="group relative flex gap-6 md:gap-8 items-start p-4 rounded-2xl hover:bg-cream transition-colors">
-                    <div className="flex-shrink-0 relative z-10">
-                      <div className="relative">
-                        <div className="absolute inset-0 rounded-full bg-primary/20 group-hover:animate-pulse-ring" />
-                        <div className="relative w-16 h-16 rounded-full bg-gradient-teal flex items-center justify-center shadow-teal group-hover:scale-110 transition-transform">
-                          <span className="font-display text-2xl font-bold text-primary-foreground">
-                            {step.number}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex-grow pt-2">
-                      <h4 className="font-display text-xl font-semibold text-foreground mb-2">
-                        {step.title}
-                      </h4>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {step.description}
-                      </p>
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <AnimatedSection key={service.title} delay={index * 120}>
+                <article className="h-full rounded-3xl p-8 bg-white/[0.06] border border-white/10 backdrop-blur-sm hover:bg-white/[0.1] hover:-translate-y-1 transition-all duration-300">
+                  <div className="flex items-end justify-between mb-6">
+                    <span className="font-display text-6xl font-bold text-white leading-none">
+                      {service.number}
+                    </span>
+                    <div className="w-12 h-12 rounded-xl bg-gradient-teal flex items-center justify-center shadow-teal">
+                      <service.icon className="w-6 h-6 text-primary-foreground" />
                     </div>
                   </div>
-                </AnimatedSection>
-              ))}
+                  <div className="h-0.5 w-12 bg-primary mb-6" />
+                  <h3 className="font-display text-xl md:text-2xl font-bold mb-2">
+                    {service.title}
+                  </h3>
+                  <p className={`${LIGHT_TEAL} font-semibold text-sm mb-4`}>
+                    {service.subtitle}
+                  </p>
+                  <p className="text-secondary-foreground/70 text-sm leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+                  <ul className="space-y-4 pt-6 border-t border-white/10">
+                    {service.features.map((feature) => (
+                      <li key={feature.title} className="flex gap-3">
+                        <Check className={`w-4 h-4 mt-0.5 flex-shrink-0 ${LIGHT_TEAL}`} />
+                        <div>
+                          <h4 className="font-semibold text-sm mb-0.5">{feature.title}</h4>
+                          <p className="text-secondary-foreground/70 text-sm">{feature.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Process steps — light background */}
+      <div className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          {/* Process Steps */}
+          <div className="max-w-5xl mx-auto">
+            <AnimatedSection className="text-center mb-14">
+              <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+                O nosso processo
+              </span>
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
+                Como Iniciamos a Nossa Parceria Outstanding?
+              </h3>
+              <p className="text-lg text-muted-foreground">
+                Um processo de sucesso: Transparência e Segurança em 5 Etapas
+              </p>
+            </AnimatedSection>
+
+            <div className="relative">
+              {/* Connection line — from first ball center to last ball center */}
+              <div className="pointer-events-none absolute left-12 top-12 bottom-12 w-0.5 bg-gradient-to-b from-primary via-primary/40 to-primary hidden md:block" />
+
+              <div className="space-y-4">
+                {steps.map((step, index) => (
+                  <AnimatedSection
+                    key={step.number}
+                    animation="fade-left"
+                    delay={index * 100}
+                  >
+                    <div className="group relative flex gap-6 md:gap-8 items-start p-4 rounded-2xl hover:bg-cream transition-colors">
+                      <div className="flex-shrink-0 relative z-10">
+                        <div className="relative">
+                          <div className="absolute inset-0 rounded-full bg-primary/20 group-hover:animate-pulse-ring" />
+                          <div className="relative w-16 h-16 rounded-full bg-gradient-teal flex items-center justify-center shadow-teal group-hover:scale-110 transition-transform">
+                            <span className="font-display text-2xl font-bold text-primary-foreground">
+                              {step.number}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex-grow pt-2">
+                        <h4 className="font-display text-xl font-semibold text-foreground mb-2">
+                          {step.title}
+                        </h4>
+                        <p className="text-muted-foreground leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    </div>
+                  </AnimatedSection>
+                ))}
+              </div>
             </div>
           </div>
         </div>
